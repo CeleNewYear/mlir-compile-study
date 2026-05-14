@@ -1,0 +1,12 @@
+import sys
+
+config.tilelang_tools_dir = "@CMAKE_BINARY_DIR@/bin"
+config.llvm_tools_dir = "@LLVM_TOOLS_DIR@"
+config.mlir_tools_dir = "@MLIR_TOOLS_DIR@"
+
+import lit.llvm
+lit.llvm.initialize(lit_config, config)
+
+from lit.llvm import llvm_config
+llvm_config.with_environment("PATH", config.tilelang_tools_dir, append_path=True)
+llvm_config.with_environment("PATH", config.llvm_tools_dir, append_path=True)
