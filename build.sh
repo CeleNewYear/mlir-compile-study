@@ -87,7 +87,15 @@ if [ "${SKIP_LLVM}" = false ]; then
   fi
 
   echo "  Building LLVM/MLIR (this may take a while)..."
-  cmake --build "${LLVM_BUILD_DIR}" -j "${JOBS}" --target mlir-tblgen MLIRDialectUtils MLIRFuncDialect
+  cmake --build "${LLVM_BUILD_DIR}" -j "${JOBS}" \
+    --target mlir-tblgen \
+    MLIRArithDialect \
+    MLIRDialectUtils \
+    MLIRFuncDialect \
+    MLIRLinalgDialect \
+    MLIRMathDialect \
+    MLIRMemRefDialect \
+    MLIRSCFDialect
   echo "  LLVM/MLIR build done."
 else
   if [ ! -f "${LLVM_BUILD_DIR}/lib/cmake/mlir/MLIRConfig.cmake" ]; then

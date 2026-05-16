@@ -7,7 +7,12 @@ get_property(TILELANG_ALL_LIBS GLOBAL PROPERTY TILELANG_LIBS)
 set(LIBS
   ${TILELANG_ALL_LIBS}
   MLIRIR
+  MLIRArithDialect
   MLIRFuncDialect
+  MLIRLinalgDialect
+  MLIRMathDialect
+  MLIRMemRefDialect
+  MLIRSCFDialect
   MLIRParser
   MLIRPass
   MLIRSupport

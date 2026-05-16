@@ -19,7 +19,12 @@
 #include "TileLang/Dialect/Copy/CopyOps.h"
 #include "TileLang/Passes/Passes.h"
 
+#include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
+#include "mlir/Dialect/Linalg/IR/Linalg.h"
+#include "mlir/Dialect/Math/IR/Math.h"
+#include "mlir/Dialect/MemRef/IR/MemRef.h"
+#include "mlir/Dialect/SCF/IR/SCF.h"
 #include "mlir/IR/DialectRegistry.h"
 #include "mlir/IR/MLIRContext.h"
 #include "mlir/IR/OwningOpRef.h"
@@ -59,17 +64,18 @@ static llvm::cl::opt<bool>
 // Dialect registration
 // ---------------------------------------------------------------------------
 /// Register all dialects that tilelang-opt should know about.
-/// Add new TileLang dialects here.
+/// Add new dialects here as the project grows.
 static void registerAllDialects(DialectRegistry &registry) {
-  // Built-in MLIR dialects needed for parsing most IR.
-  registry.insert<mlir::func::FuncDialect>();
+  // ---- Standard MLIR dialects for full operator pipeline ----
+  registry.insert<mlir::arith::ArithDialect>();       // scalar integer/float ops
+  registry.insert<mlir::func::FuncDialect>();         // function abstraction
+  registry.insert<mlir::linalg::LinalgDialect>();     // structured compute ops
+  registry.insert<mlir::math::MathDialect>();         // math intrinsics
+  registry.insert<mlir::memref::MemRefDialect>();     // memory buffers
+  registry.insert<mlir::scf::SCFDialect>();           // control flow (for/while)
 
-  // TileLang dialects.
-  registry.insert<mlir::tilelang::TilelangDialect>();
-
-  // Add more dialects here as the project grows, e.g.:
-  // registry.insert<mlir::tilelang::MatmulDialect>();
-  // registry.insert<mlir::tilelang::ConvDialect>();
+  // ---- TileLang dialects ----
+  registry.insert<mlir::tilelang::TilelangDialect>(); // copy, (future) matmul...
 }
 
 /// Register all passes.
